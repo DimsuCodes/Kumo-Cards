@@ -1,3 +1,2 @@
-![Kumo Cards](docs/kumo-intro.png)
+![Kumo Cards](docs/kumo-intro.gif)
 
-# Kumo-Cards
