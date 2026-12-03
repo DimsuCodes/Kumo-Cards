@@ -1,0 +1,12 @@
+# installed packages (npm install makes these again)
+node_modules
+
+# secrets: never push these
+.env
+
+# build output
+dist
+
+# computer junk
+.DS_Store
+Thumbs.db
