@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
+import userRoutes from './routes/userRoutes.js'
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -20,6 +21,8 @@ mongoose.connect(process.env.MONGO_URI)
 app.get('/api/health', (req, res) =>{
     res.json({status: 'ok'})
 });
+
+app.use('/api/users', userRoutes);
 
 
 app.listen(PORT, () =>{
