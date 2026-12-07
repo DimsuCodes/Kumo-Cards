@@ -6,14 +6,22 @@ import cors from 'cors';
 const app = express();
 const PORT = process.env.PORT || 3001;
 
+
 app.use(express.json());
 app.use(cors({origin: process.env.CLIENT_URL}));
+
+mongoose.connect(process.env.MONGO_URI)
+    .then(() => console.log(`Kumo Is Successfully running: MongoDB`))
+    .catch((err) => console.error(`Kumo failed at running: MongoDB`, err.message));
+
+
 
 
 app.get('/api/health', (req, res) =>{
     res.json({status: 'ok'})
 });
 
+
 app.listen(PORT, () =>{
-    console.log(`Server is Kumoing at http://localHost:${PORT}`);
+    console.log(`Kumo server is running at http://localHost:${PORT}`);
 });
