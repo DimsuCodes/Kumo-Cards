@@ -325,3 +325,32 @@ select { width: auto; border-radius: 999px; padding: 6px 14px; }
   .hero .row > .btn, .row > button { flex: 1; }
   .logo { font-size: 1.35rem; }
 }
+
+/* ===== Sleepy Kumo in the empty state ===== */
+
+.sleepy-kumo { position: relative; width: 200px; margin: 0 auto; }
+.sleepy-kumo img {
+  width: 100%; display: block;
+  transform-origin: bottom center;
+  animation: kumo-breathe 3s ease-in-out infinite; /* slow in... and out... */
+}
+@keyframes kumo-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50%      { transform: scale(1.04, 0.95) translateY(2px); } /* squish = breathing out */
+}
+/* little z's floating up and fading away */
+.zzz {
+  position: absolute; left: 62%; top: 22%;
+  font-weight: 900; color: var(--blue, #6fb6ff); opacity: 0;
+  animation: z-float 3s ease-in infinite;
+}
+.z2 { animation-delay: 1s; font-size: 1.2rem; }
+.z3 { animation-delay: 2s; font-size: 1.5rem; }
+@keyframes z-float {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translate(22px, -40px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sleepy-kumo img, .zzz { animation: none; }
+}
