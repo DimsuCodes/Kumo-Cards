@@ -12,7 +12,11 @@ export async function request(path, { method = 'GET', body, token } = {}) {
   });
 
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || 'Something went wrong');
+  if (!res.ok) {
+    const error = new Error(data.message || 'Something went wrong');
+    error.status = res.status; // 401 = not logged in / token expired
+    throw error;
+  }
   return data;
 }
 

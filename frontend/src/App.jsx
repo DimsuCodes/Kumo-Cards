@@ -4,6 +4,7 @@ import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import DeckPage from './pages/DeckPage.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 
 export default function App() {
   return (
@@ -12,8 +13,8 @@ export default function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/decks" element={<Dashboard />} />
-        <Route path="/decks/:deckId" element={<DeckPage />} />
+        <Route path="/decks" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/decks/:deckId" element={<ProtectedRoute><DeckPage /></ProtectedRoute>} />
       </Routes>
     </main>
   );
