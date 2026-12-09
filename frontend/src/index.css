@@ -162,48 +162,84 @@ select { width: auto; border-radius: 999px; padding: 6px 14px; }
   background: #eef5ff url('/kumo-ui/login/grid-tile.png') repeat;
 }
 /* the notebook is drawn with CSS (not a picture) so it's sharp on every screen */
-.notebook {
-  position: relative; z-index: 1;
+.notebook-wrap {
+  position: relative;
   width: min(520px, calc(100% - 30px));
   margin-top: 30px;
-  padding: 54px 44px 36px;
+}
+.notebook {
+  position: relative; z-index: 1;
+  width: 100%;
+  padding: 62px 44px 36px;
   text-align: center;
-  background: linear-gradient(#ffffff, #fbf9ff);
-  border: 5px solid #cbbcf6;
-  border-radius: 34px;
-  box-shadow: 0 9px 0 #b7a5ee, 0 22px 40px rgba(120, 100, 200, 0.18);
+  /* the white-lavender page */
+  background: linear-gradient(#fdfcff, #f4effe);
+  border-radius: 36px;
+  /* shadows stacked like layers: thin inner line, thick lavender frame,
+     darker cover underneath, then a soft drop shadow */
+  box-shadow:
+    inset 0 0 0 2px #e4dafc,
+    inset 0 -6px 10px rgba(150, 120, 220, 0.08),
+    0 0 0 14px #c9b6f7,
+    0 10px 0 14px #a991ec,
+    0 30px 50px 10px rgba(120, 100, 200, 0.22);
 }
-/* spiral rings across the top */
+/* 3D spiral rings across the top: a loop + a hole in the page */
 .rings {
-  position: absolute; top: -30px; left: 0; right: 0;
-  display: flex; justify-content: center; gap: 34px;
+  position: absolute; top: -34px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 30px;
 }
-.rings span {
-  width: 22px; height: 50px;
-  border: 6px solid #b9a6f0; border-radius: 14px;
-  background: linear-gradient(90deg, rgba(255,255,255,0.5), transparent);
-  box-shadow: inset 0 -3px 0 rgba(120, 100, 200, 0.2);
+.rings span { position: relative; width: 40px; height: 74px; }
+.rings span::before { /* the loop */
+  content: ''; position: absolute; inset: 0 2px 8px; z-index: 1;
+  border: 10px solid #bba3f3; border-radius: 20px;
+  box-shadow: inset 2px 3px 0 rgba(255,255,255,0.45), 0 3px 0 #9f86e6;
 }
-/* colored tabs on the right side */
+.rings span::after { /* the hole it goes into */
+  content: ''; position: absolute; left: 4px; right: 4px; bottom: 0; height: 26px;
+  border-radius: 50%;
+  background: #c4b0f5; box-shadow: inset 0 5px 5px rgba(90, 60, 170, 0.35);
+}
+/* chunky colored tabs on the right side */
 .tabs {
-  position: absolute; right: -30px; top: 120px;
-  display: flex; flex-direction: column; gap: 10px;
+  position: absolute; right: -50px; top: 130px; z-index: -1;
+  display: flex; flex-direction: column; gap: 12px;
 }
 .tabs span {
-  width: 26px; height: 62px; border-radius: 0 14px 14px 0;
-  box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.06);
+  width: 42px; height: 78px; border-radius: 0 20px 20px 0;
+  box-shadow: inset -5px -6px 0 rgba(0, 0, 0, 0.07), inset 0 4px 0 rgba(255,255,255,0.4);
 }
-.tabs span:nth-child(1) { background: #ffd98a; }
-.tabs span:nth-child(2) { background: #a9d3fb; }
-.tabs span:nth-child(3) { background: #cfa9f4; }
+.tabs span:nth-child(1) { background: #ffd978; }
+.tabs span:nth-child(2) { background: #a4daf9; }
+.tabs span:nth-child(3) { background: #d3a6f6; }
 /* checkered washi tape on the top-right corner */
 .tape {
-  position: absolute; top: -8px; right: -34px;
-  width: 120px; height: 34px; transform: rotate(35deg);
+  position: absolute; top: 4px; right: -26px;
+  width: 130px; height: 40px; transform: rotate(22deg);
   background:
     repeating-linear-gradient(90deg, rgba(185,166,240,0.55) 0 8px, transparent 8px 16px),
     repeating-linear-gradient(0deg, rgba(185,166,240,0.55) 0 8px, rgba(230,222,252,0.9) 8px 16px);
   opacity: 0.9;
+}
+/* ===== use the notebook PHOTO (Kumo_notebook_card.png) =====
+   the picture already has rings, tabs and tape, so hide the CSS ones.
+   only on bigger screens: on phones the photo gets squished,
+   so phones keep the CSS notebook */
+@media (min-width: 601px) {
+  .notebook-wrap { width: min(600px, calc(100% - 16px)); }
+  .notebook {
+    background: url('/kumo-ui/login/notebook-card.png') center / 100% 100% no-repeat;
+    box-shadow: none; border-radius: 0;
+    /* push the form inside the white page of the picture */
+    padding: 24% 17% 14% 13%;
+  }
+  /* a little smaller so everything fits on the page */
+  .notebook .auth-logo { display: none; } /* the title is enough; logo would hit the rings */
+  .notebook .auth-title h1 { font-size: 1.6rem; }
+  .notebook .auth-title img { width: 26px; }
+  .notebook .auth-sub { margin: 2px 0 10px; }
+  .notebook form { gap: 10px; }
+  .notebook .rings, .notebook .tabs, .notebook .tape { display: none; }
 }
 .notebook form { text-align: left; }
 .notebook button[type='submit'] { width: 100%; }
@@ -227,14 +263,46 @@ select { width: auto; border-radius: 999px; padding: 6px 14px; }
 
 /* decorations around the notebook */
 .deco { position: absolute; z-index: 0; pointer-events: none; }
-.deco-kumo   { left: 2%;  bottom: 2%; width: 300px; }
-.deco-mug    { right: 2%; bottom: 2%; width: 220px; }
+/* Kumo sits in FRONT of the card's bottom-left corner */
+.deco-kumo   { left: -175px; bottom: -50px; width: 240px; z-index: 2; }
+/* Kumo is a button you can click */
+.kumo-btn {
+  pointer-events: auto; cursor: pointer;
+  padding: 0; border: none; background: none; box-shadow: none;
+}
+.kumo-btn:hover { transform: none; }
+.kumo-btn img { width: 100%; display: block; }
+.kumo-jump { animation: kumo-jump 0.5s ease; }
+@keyframes kumo-jump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-30px) scale(1.05, 0.95); }
+  60% { transform: translateY(0) scale(0.95, 1.05); }
+}
+/* the speech bubble above her head */
+.kumo-bubble {
+  position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; padding: 8px 16px; border-radius: 999px;
+  background: var(--white); color: var(--navy); font-weight: 800;
+  border: 3px solid #cbbcf6; box-shadow: 0 4px 0 #b7a5ee;
+  animation: bubble-pop 0.3s ease;
+}
+@keyframes bubble-pop { from { transform: translateX(-50%) scale(0.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .kumo-jump, .kumo-bubble { animation: none; }
+}
+/* the mug sits in FRONT of the bottom-right corner */
+.deco-mug { right: -110px; bottom: -30px; width: 190px; z-index: 2; }
 .deco-cloud1 { left: 8%;  top: 8%;  width: 150px; }
 .deco-cloud2 { right: 6%; top: 16%; width: 150px; }
 .deco-heart  { left: 4%;  top: 40%; width: 80px; }
 
 @media (max-width: 1000px) {
   .deco { display: none; }
+  /* small screens: Kumo SITS on top of the card's left corner */
+  .notebook-wrap { margin-top: 80px; }
+  .deco.deco-kumo { display: block; width: 120px; left: -6px; top: -88px; bottom: auto; }
+  /* bubble goes to her right so it doesn't fall off the screen */
+  .kumo-bubble { top: 20px; left: 150%; }
 }
 @media (max-width: 600px) {
   .notebook { padding: 46px 22px 28px; border-radius: 26px; }
