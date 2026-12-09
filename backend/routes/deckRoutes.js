@@ -50,6 +50,7 @@ router.put('/:id', async (req, res) => {
 
         //only ttitle is changeable, nobody can switch the owner.
         if (req.body.title !== undefined) deck.title = req.body.title;
+        if (req.body.description !== undefined) deck.description = req.body.description;
 
         await deck.save();
         res.json(deck);
