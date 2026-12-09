@@ -24,7 +24,7 @@ export default function Login() {
 
   return (
     <div className='box auth-box'>
-      <img className="kumo-img" src="/kumo-ui/characters/kumo-wave.webp" alt="Kumo" />
+      <img className="kumo-img" src="/kumo-ui/characters/kumo-wave-hat.png" alt="Kumo" />
       <h1>Welcome Back!</h1>
       <form>
 
