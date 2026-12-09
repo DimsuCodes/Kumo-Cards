@@ -38,7 +38,6 @@ export default function AuthLayout({ title, subtitle, children }) {
         {kumoSays && <span className="kumo-bubble" key={'b' + pokes}>{kumoSays}</span>}
         <img key={pokes} className={kumoSays ? 'kumo-jump' : 'float'} src="/kumo-ui/characters/kumo-wave-hat.png" alt="" />
       </button>
-      <img className="deco deco-mug" src="/kumo-ui/login/mug.png" alt="" />
 
       <div className="notebook" onPointerDown={handleTap}>
         {/* drawn with CSS so it stays sharp: spiral rings, side tabs, washi tape */}

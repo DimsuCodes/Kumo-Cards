@@ -290,8 +290,6 @@ select { width: auto; border-radius: 999px; padding: 6px 14px; }
 @media (prefers-reduced-motion: reduce) {
   .kumo-jump, .kumo-bubble { animation: none; }
 }
-/* the mug sits in FRONT of the bottom-right corner */
-.deco-mug { right: -110px; bottom: -30px; width: 190px; z-index: 2; }
 .deco-cloud1 { left: 8%;  top: 8%;  width: 150px; }
 .deco-cloud2 { right: 6%; top: 16%; width: 150px; }
 .deco-heart  { left: 4%;  top: 40%; width: 80px; }
