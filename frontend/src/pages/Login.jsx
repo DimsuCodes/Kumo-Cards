@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate, } from 'react-router-dom';
 import { loginUser } from '../api.js';
-import { useAuth } from '../context/AuthContext.jsx'
+import { useAuth } from '../context/AuthContext.jsx';
+import AuthLayout from '../components/AuthLayout.jsx';
 
 export default function Login() {
   // email memory box
@@ -24,6 +25,7 @@ export default function Login() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+    setLoading(true);
 
     try {
       const data = await loginUser(email, password);
@@ -31,32 +33,39 @@ export default function Login() {
       navigate('/decks');
     } catch (err) {
       setError(err.message);
+    } finally {
+      setLoading(false);
     }
   }
   return (
-    <div className='box auth-box'>
-      <img className="kumo-img" src="/kumo-ui/characters/kumo-wave-hat.png" alt="Kumo" />
-      <h1>Welcome Back!</h1>
+    <AuthLayout title="Welcome Back!" subtitle="Log in to your Kumo Cards account">
       <form onSubmit={handleSubmit}>
+        <div className="input-icon">
+          <img src="/kumo-ui/login/icon-email.png" alt="" />
+          <input
+            type="email"
+            value={email}
+            placeholder="Email"
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </div>
 
-        <input
-          type='email'
-          value={email}
-          placeholder="Email"
-          onChange={(e) => setEmail(e.target.value)}
-        />
+        <div className="input-icon">
+          <img src="/kumo-ui/login/icon-lock.png" alt="" />
+          <input
+            type="password"
+            value={password}
+            placeholder="Password"
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
 
+        <button type="submit" disabled={loading}>
+          {loading ? 'Logging in...' : 'Log in'}
+        </button>
 
-        <input
-          type='password'
-          value={password}
-          placeholder='Password'
-          onChange={(e) => setPassword(e.target.value)}
-        />
-
-
-
-        <button type="submit">Login</button>
         {error && (
           <div className="error-box">
             <img src="/kumo-ui/faces/face-confused.png" alt="Kumo thinking" />
@@ -64,7 +73,7 @@ export default function Login() {
           </div>
         )}
       </form>
-      <p>New here?<Link to='/register'> Sign up</Link></p>
-    </div>
-  )
+      <p>New here? <Link to="/register">Sign up</Link></p>
+    </AuthLayout>
+  );
 }

@@ -161,12 +161,49 @@ select { width: auto; border-radius: 999px; padding: 6px 14px; }
   display: flex; align-items: center; justify-content: center;
   background: #eef5ff url('/kumo-ui/login/grid-tile.png') repeat;
 }
+/* the notebook is drawn with CSS (not a picture) so it's sharp on every screen */
 .notebook {
   position: relative; z-index: 1;
-  width: min(600px, 100%);
-  padding: 125px 90px 70px 60px;
+  width: min(520px, calc(100% - 30px));
+  margin-top: 30px;
+  padding: 54px 44px 36px;
   text-align: center;
-  background: url('/kumo-ui/login/notebook-frame.png') center / 100% 100% no-repeat;
+  background: linear-gradient(#ffffff, #fbf9ff);
+  border: 5px solid #cbbcf6;
+  border-radius: 34px;
+  box-shadow: 0 9px 0 #b7a5ee, 0 22px 40px rgba(120, 100, 200, 0.18);
+}
+/* spiral rings across the top */
+.rings {
+  position: absolute; top: -30px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 34px;
+}
+.rings span {
+  width: 22px; height: 50px;
+  border: 6px solid #b9a6f0; border-radius: 14px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.5), transparent);
+  box-shadow: inset 0 -3px 0 rgba(120, 100, 200, 0.2);
+}
+/* colored tabs on the right side */
+.tabs {
+  position: absolute; right: -30px; top: 120px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.tabs span {
+  width: 26px; height: 62px; border-radius: 0 14px 14px 0;
+  box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.06);
+}
+.tabs span:nth-child(1) { background: #ffd98a; }
+.tabs span:nth-child(2) { background: #a9d3fb; }
+.tabs span:nth-child(3) { background: #cfa9f4; }
+/* checkered washi tape on the top-right corner */
+.tape {
+  position: absolute; top: -8px; right: -34px;
+  width: 120px; height: 34px; transform: rotate(35deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(185,166,240,0.55) 0 8px, transparent 8px 16px),
+    repeating-linear-gradient(0deg, rgba(185,166,240,0.55) 0 8px, rgba(230,222,252,0.9) 8px 16px);
+  opacity: 0.9;
 }
 .notebook form { text-align: left; }
 .notebook button[type='submit'] { width: 100%; }
@@ -200,7 +237,12 @@ select { width: auto; border-radius: 999px; padding: 6px 14px; }
   .deco { display: none; }
 }
 @media (max-width: 600px) {
-  .notebook { padding: 90px 40px 50px 30px; }
+  .notebook { padding: 46px 22px 28px; border-radius: 26px; }
+  .rings { gap: 22px; }
+  .rings span { width: 18px; height: 44px; border-width: 5px; }
+  .tabs { right: -24px; top: 100px; }
+  .tabs span { width: 20px; height: 50px; }
+  .tape { width: 90px; right: -22px; }
   .auth-title h1 { font-size: 1.6rem; }
 }
 
