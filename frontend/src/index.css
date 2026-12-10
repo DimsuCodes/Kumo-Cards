@@ -354,3 +354,7 @@ select { width: auto; border-radius: 999px; padding: 6px 14px; }
 @media (prefers-reduced-motion: reduce) {
   .sleepy-kumo img, .zzz { animation: none; }
 }
+
+/* ===== Home page buttons ===== */
+.landing-buttons { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.landing-buttons .btn { width: 100%; }

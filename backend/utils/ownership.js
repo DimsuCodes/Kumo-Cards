@@ -7,12 +7,12 @@ import Card from '../models/Card.js';
 
 export async function findOwnedDeck(deckId, req, res) {
     if (!isValidObjectId(deckId)) {
-        res.status(404).json({ message: 'Kumo says there are no deck found with this id!' });
+        res.status(404).json({ message: "Kumo can't find that deck!" });
         return null;
     }
     const deck = await Deck.findById(deckId);
     if(!deck) {
-        res.status(404).json({ message: 'Kumo says there are no deck found with this id!' });
+        res.status(404).json({ message: "Kumo can't find that deck!" });
         return null;
     }
 

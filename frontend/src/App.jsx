@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Landing from './pages/Landing.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
@@ -15,6 +15,8 @@ export default function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/decks" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path="/decks/:deckId" element={<ProtectedRoute><DeckPage /></ProtectedRoute>} />
+        {/* any other URL (like /nope) → back to the home page. Must be LAST */}
+        <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </main>
   );
